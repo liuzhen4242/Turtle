@@ -3,7 +3,7 @@
   <PropertyGroup>
     <!-- 平台条件目标框架：
          Windows Rhino 8.35 = .NET 7 插件模型 → net7.0
-         Mac Rhino 8.7 = .NET Framework 4.8 (Mono) 插件模型 → net48 -->
+         Mac Rhino 9 = .NET Framework 4.8 (Mono) 插件模型 → net48 -->
     <TargetFramework Condition="'$(OS)' == 'Windows_NT'">net7.0</TargetFramework>
     <TargetFramework Condition="'$(OS)' != 'Windows_NT'">net48</TargetFramework>
     <RootNamespace>Turtle</RootNamespace>
