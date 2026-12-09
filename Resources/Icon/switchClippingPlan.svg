@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 611 611" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g transform="matrix(1,0,0,1,-2713.976162,-962.878561)">
+        <g transform="matrix(0.560837,0,-0,0.560837,1581.968874,627.819942)">
+            <path d="M2938.078,616C2978.105,616 3016.493,631.901 3044.796,660.204C3073.099,688.507 3089,726.895 3089,766.922L3089,1517.078C3089,1557.105 3073.099,1595.493 3044.796,1623.796C3016.493,1652.099 2978.105,1668 2938.078,1668L2187.922,1668C2147.895,1668 2109.507,1652.099 2081.204,1623.796C2052.901,1595.493 2037,1557.105 2037,1517.078L2037,766.922C2037,726.895 2052.901,688.507 2081.204,660.204C2109.507,631.901 2147.895,616 2187.922,616C2387.782,616 2738.218,616 2938.078,616Z" style="fill:none;stroke:black;stroke-width:37.15px;"/>
+        </g>
+        <g transform="matrix(1.451632,0,0,0.683151,-1334.506493,426.008038)">
+            <rect x="2889.218" y="1117.983" width="234.69" height="275.172" style="fill:white;stroke:black;stroke-width:13.8px;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,11.148476,92.86819)">
+            <path d="M2848.426,1283.751C2813.987,1283.751 2786.027,1241.887 2786.027,1190.321C2786.027,1138.756 2813.987,1096.891 2848.426,1096.891" style="fill:white;stroke:black;stroke-width:15.66px;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,353.062269,92.86819)">
+            <path d="M2848.426,1096.891C2882.865,1096.891 2910.825,1138.756 2910.825,1190.321C2910.825,1241.887 2882.865,1283.751 2848.426,1283.751" style="fill:white;stroke:black;stroke-width:15.66px;"/>
+        </g>
+        <g transform="matrix(1,0,0,0.952033,11.148476,150.24404)">
+            <path d="M2848.426,1096.891C2882.865,1096.891 2910.825,1138.756 2910.825,1190.321C2910.825,1241.887 2882.865,1283.751 2848.426,1283.751" style="fill:white;stroke:black;stroke-width:6.4px;"/>
+        </g>
+        <g transform="matrix(1,0,0,0.929741,353.062269,176.753518)">
+            <path d="M2848.426,1283.751C2813.987,1283.751 2786.027,1241.887 2786.027,1190.321C2786.027,1138.756 2813.987,1096.891 2848.426,1096.891" style="fill:white;stroke:black;stroke-opacity:0.34;stroke-width:4.95px;stroke-linecap:butt;stroke-dasharray:9.892,8.903,0,0,0,0;"/>
+        </g>
+        <g transform="matrix(0.932583,0,0,0.843723,183.000984,195.413074)">
+            <path d="M2976.644,1178.522L2976.644,1128.726L3128.795,1056.795L3128.795,1521.719L2976.644,1452.828L2976.644,1401.325" style="fill:white;fill-opacity:0.65;stroke:black;stroke-width:18.55px;stroke-linecap:butt;"/>
+        </g>
+        <g transform="matrix(0.932583,0,0,0.843723,183.000984,195.413074)">
+            <clipPath id="_clip1">
+                <path d="M2983.243,1401.325L2970.044,1401.325L2970.044,1386.667L2983.243,1386.667L2983.243,1401.325ZM2983.243,1360.282L2970.044,1360.282L2970.044,1330.966L2983.243,1330.966L2983.243,1360.282ZM2983.243,1304.581L2970.044,1304.581L2970.044,1275.265L2983.243,1275.265L2983.243,1304.581ZM2983.243,1248.88L2970.044,1248.88L2970.044,1219.564L2983.243,1219.564L2983.243,1248.88ZM2983.243,1193.18L2970.044,1193.18L2970.044,1178.522L2983.243,1178.522L2983.243,1193.18Z"/>
+            </clipPath>
+            <g clip-path="url(#_clip1)">
+                <g transform="matrix(1.07229,-0,-0,1.185223,2713.9403,909.61739)">
+                    <use xlink:href="#_Image2" x="238.838" y="226.881" width="13px" height="188px"/>
+                </g>
+            </g>
+        </g>
+    </g>
+    <defs>
+        <image id="_Image2" width="13px" height="188px" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAC8CAYAAACjfSSsAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAO0lEQVRoge3LMQEAAAgDoGl5a5tBb/ipJJOjvgZJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJ+qcFQ3MB/9mQMRgAAAAASUVORK5CYII="/>
+    </defs>
+</svg>

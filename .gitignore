@@ -28,3 +28,7 @@ Thumbs.db
 
 # rui sync backups
 *.bak-*
+
+# Python 缓存
+__pycache__/
+*.pyc

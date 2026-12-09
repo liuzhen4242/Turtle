@@ -33,12 +33,26 @@ def sanitize_filename(name):
     return ILLEGAL_CHARS_PATTERN.sub('_', name).strip()
 
 
-def capture_active_view_to_file(filepath, transparent_bg):
-    """截取当前活动视图，保存为 PNG"""
+def wait_for_redraw(doc):
+    """请求视图重绘，并等待 Rhino 完成一次显示管线刷新。"""
+    doc.Views.Redraw()
+    Rhino.RhinoApp.Wait()
+
+
+def capture_active_view_to_file(view, filepath, transparent_bg, display_mode):
+    """按指定显示模式截取视图，保存为 PNG，并恢复截图前的模式。"""
     doc = sc.doc
-    view = doc.Views.ActiveView
     if view is None:
         return False
+
+    viewport = view.ActiveViewport
+    original_mode = viewport.DisplayMode
+
+    # ViewCapture 使用离屏显示管线。显式设置模式，避免 Rhino 9 中
+    # 界面显示 Concept、但导出图片使用 Arctic 等其他模式。
+    if display_mode is not None:
+        viewport.DisplayMode = display_mode
+    wait_for_redraw(doc)
 
     rect = view.ClientRectangle
     width = max(rect.Width, 1)
@@ -52,16 +66,34 @@ def capture_active_view_to_file(filepath, transparent_bg):
     capture.DrawGrid = False
     capture.TransparentBackground = transparent_bg
 
-    bmp = capture.CaptureToBitmap(view)
-    if bmp is None:
-        return False
+    bmp = None
+    try:
+        bmp = capture.CaptureToBitmap(view)
+        if bmp is None:
+            return False
 
-    bmp.Save(filepath, System.Drawing.Imaging.ImageFormat.Png)
-    return True
+        bmp.Save(filepath, System.Drawing.Imaging.ImageFormat.Png)
+        return True
+    finally:
+        if bmp is not None:
+            bmp.Dispose()
+        # 不让截图过程改变用户原来的视口显示模式。
+        if viewport.DisplayMode.Id != original_mode.Id:
+            viewport.DisplayMode = original_mode
+            wait_for_redraw(doc)
 
 
 def batch_capture_by_layer_states():
     doc = sc.doc
+
+    # Layer State 本身不保存视口 DisplayMode；固定使用脚本启动时
+    # 用户正在看的活动视口及其实际显示模式。
+    view = doc.Views.ActiveView
+    if view is None:
+        print("找不到活动视图，脚本结束。")
+        return
+    capture_display_mode = view.ActiveViewport.DisplayMode
+    print("截图显示模式：{}".format(capture_display_mode.EnglishName))
 
     # ---------- 第一步：记录当前图层可见性/锁定状态，最后用于还原 ----------
     layer_snapshot = []
@@ -109,7 +141,7 @@ def batch_capture_by_layer_states():
             fail_list.append(name)
             continue
 
-        doc.Views.Redraw()
+        wait_for_redraw(doc)
 
         safe_name = sanitize_filename(name)
         if not safe_name:
@@ -117,7 +149,8 @@ def batch_capture_by_layer_states():
 
         filepath = os.path.join(folder, safe_name + ".png")
 
-        ok = capture_active_view_to_file(filepath, transparent_bg)
+        ok = capture_active_view_to_file(
+            view, filepath, transparent_bg, capture_display_mode)
         if ok:
             success_count += 1
             print("已保存: {}".format(filepath))
