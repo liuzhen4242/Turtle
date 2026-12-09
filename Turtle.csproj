@@ -21,20 +21,20 @@
     <PackageReference Include="Grasshopper" Version="8.*" />
   </ItemGroup>
 
-  <!-- Mac: Rhino 8.7 (.NET Framework 4.8 / Mono)。
-       直接引用 Mac Rhino 内置的引用程序集（ref/net48，版本 8.7.24138.15432），
-       与运行时的 RhinoCommon 完全匹配，避免 NuGet 包（15431）与内置（15432）版本不一致导致无法加载。 -->
+  <!-- Mac: Rhino 9 (.NET Framework 4.8 / Mono)。
+       直接引用 Mac Rhino 9 内置的引用程序集（ref/net48），
+       与运行时的 RhinoCommon 完全匹配，避免版本不一致导致无法加载。 -->
   <ItemGroup Condition="'$(OS)' != 'Windows_NT'">
     <Reference Include="RhinoCommon">
-      <HintPath>/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/ref/net48/RhinoCommon.dll</HintPath>
+      <HintPath>/Applications/Rhino 9.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/ref/net48/RhinoCommon.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Grasshopper">
-      <HintPath>/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/ref/net48/Grasshopper.dll</HintPath>
+      <HintPath>/Applications/Rhino 9.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/ref/net48/Grasshopper.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="GH_IO">
-      <HintPath>/Applications/Rhino 8.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/ref/net48/GH_IO.dll</HintPath>
+      <HintPath>/Applications/Rhino 9.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources/ref/net48/GH_IO.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <!-- net48 编译需要 reference assemblies -->
