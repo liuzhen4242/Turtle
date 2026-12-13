@@ -339,13 +339,26 @@ namespace Turtle
                 try
                 {
 #if NET48
-                    // RhinoCommon 8.7 只有单参数 ImportFromFile（已存在同名模式时会弹"是否替换"对话框）。
-                    // 先按模式名判断是否已存在：已存在就跳过，避免打扰用户。
                     string modeName = GetDisplayModeNameFromIni(dest);
                     if (!string.IsNullOrEmpty(modeName) &&
                         global::Rhino.Display.DisplayModeDescription.FindByName(modeName) != null)
                         continue;
-                    global::Rhino.Display.DisplayModeDescription.ImportFromFile(dest);
+
+                    var modes = global::Rhino.Display.DisplayModeDescription.GetDisplayModes();
+                    var legacyName = System.Text.Encoding.UTF8.GetString(System.Text.Encoding.Unicode.GetBytes(modeName ?? ""));
+                    legacyName = new string(legacyName.Where(c => !char.IsControl(c)).ToArray());
+                    var legacyMode = modeName != legacyName && modeName != null
+                        ? modes.FirstOrDefault(mode => new string(mode.EnglishName.Where(c => !char.IsControl(c)).ToArray()) == legacyName)
+                        : null;
+                    if (legacyMode != null)
+                    {
+                        RestoreDisplayModeName(legacyMode, modeName);
+                        continue;
+                    }
+
+                    var importedId = global::Rhino.Display.DisplayModeDescription.ImportFromFile(dest, false);
+                    if (!string.IsNullOrEmpty(modeName) && modeName.Any(c => c > 127) && importedId != Guid.Empty)
+                        RestoreDisplayModeName(global::Rhino.Display.DisplayModeDescription.GetDisplayMode(importedId), modeName);
 #else
                     global::Rhino.Display.DisplayModeDescription.ImportFromFile(dest, false);
 #endif
@@ -356,6 +369,18 @@ namespace Turtle
                 }
             }
         }
+
+#if NET48
+        // Rhino for Mac can read UTF-16LE name bytes as UTF-8 during INI import.
+        private static void RestoreDisplayModeName(global::Rhino.Display.DisplayModeDescription mode, string name)
+        {
+            if (mode == null || (mode.EnglishName == name && mode.LocalName == name))
+                return;
+
+            mode.EnglishName = name;
+            global::Rhino.Display.DisplayModeDescription.UpdateDisplayMode(mode);
+        }
+#endif
 
         /// <summary>从 Windows 风格显示模式 ini 文件里解析出 Name= 字段（用于 8.7 判断模式是否已存在）。</summary>
         private static string GetDisplayModeNameFromIni(string iniPath)
